@@ -25,3 +25,5 @@ android/app/src/main/res/xml/config.xml
 # ---- Misc -------------------------------------------------------------------
 .DS_Store
 Thumbs.db
+workflow file:
+.github/workflows/android-build.yml  # push needs the GitHub App 'workflows' permission; add it in the web UI or grant permission
