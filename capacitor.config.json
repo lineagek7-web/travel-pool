@@ -1,0 +1,16 @@
+{
+  "appId": "com.lineagek7.travelpool",
+  "appName": "여행 공금 지갑",
+  "webDir": "www",
+  "loggingBehavior": "debug",
+  "android": {
+    "backgroundColor": "#F6F8FB"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover",
+      "style": "DEFAULT"
+    }
+  }
+}

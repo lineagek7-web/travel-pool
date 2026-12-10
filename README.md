@@ -1,0 +1,77 @@
+# 여행 공금 지갑 · Android
+
+여행 중 함께 쓴 돈을 적고 정산하는 미니앱 「여행 공금 지갑」을 안드로이드 앱으로 포장한 저장소입니다.
+화면과 기능은 전부 `www/index.html` 한 파일(HTML + CSS + JavaScript, 프레임워크 없음)에 있고,
+나머지는 그 파일을 휴대폰 앱으로 감싸는 [Capacitor](https://capacitorjs.com) 껍데기입니다.
+
+- 앱 이름: **여행 공금 지갑**
+- 패키지: `com.lineagek7.travelpool`
+- 버전: `1.0.0` (versionCode `1`)
+- minSdk 24 (Android 7.0) · targetSdk/compileSdk 36 (Android 16 — Google Play 2026 요구사항)
+- 데이터는 기기 안(`localStorage`)에만 저장됩니다. 서버·계정·광고·분석 없음.
+
+## 폴더
+
+```
+www/index.html                 앱 화면 (여기만 고치면 앱이 바뀝니다)
+capacitor.config.json          앱 ID·이름·webDir·시스템 바 설정
+android/                       Capacitor가 만든 안드로이드 프로젝트 (커밋해 둠)
+  app/src/main/java/.../MainActivity.java   뒤로가기 버튼 처리
+  app/build.gradle             versionCode/versionName, 릴리스 서명(환경변수)
+  variables.gradle             minSdk / compileSdk / targetSdk
+  app/src/main/res/            아이콘·스플래시
+docs/privacy.html              개인정보처리방침 (한/영) — Play 스토어 등록에 필요
+docs/play-console-guide.md     Play Console 등록 · 비공개 테스트 안내
+tools/make_assets.py           아이콘·스플래시 그림 생성 스크립트
+.github/workflows/android-build.yml   GitHub Actions 빌드
+```
+
+## 빌드
+
+### GitHub Actions (권장)
+
+`main`에 푸시하면 자동으로 빌드됩니다. Actions 탭 → **Android build** → 최신 실행 →
+Artifacts에서 내려받습니다.
+
+- `travel-pool-debug-apk` → `app-debug.apk` (휴대폰에 바로 설치해 보는 용도)
+- `travel-pool-release-aab` → `app-release.aab` (Play Console 업로드용)
+
+서명 비밀값이 없으면 `.aab`는 **서명되지 않은 채** 나옵니다. Play에 올리려면 아래를 한 번만 설정하세요.
+
+### 서명 키 (Play 업로드용, 한 번만)
+
+1. 저장소 → Settings → Secrets and variables → Actions → **New repository secret**
+2. 아래 4개를 넣습니다.
+
+| 이름 | 값 |
+| --- | --- |
+| `ANDROID_KEYSTORE_BASE64` | 업로드 키스토어(`upload-keystore.p12`)를 base64로 바꾼 한 줄 |
+| `ANDROID_KEYSTORE_PASSWORD` | 키스토어 비밀번호 |
+| `ANDROID_KEY_ALIAS` | `travelpool` |
+| `ANDROID_KEY_PASSWORD` | 키스토어와 같은 비밀번호 |
+
+base64로 바꾸는 방법(macOS/Linux): `base64 -w0 upload-keystore.p12` (macOS는 `base64 -i upload-keystore.p12`)
+→ 출력 전체를 복사해 붙여넣습니다.
+
+키스토어 파일과 비밀번호는 **이 저장소에 절대 커밋하지 마세요**(공개 저장소입니다).
+잃어버리면 같은 키로는 앱을 업데이트할 수 없고, Play Console에서 업로드 키를 재설정해야 합니다.
+
+### 로컬 빌드 (Android Studio가 있을 때)
+
+```bash
+npm install
+npx cap sync android
+cd android && ./gradlew assembleDebug     # android/app/build/outputs/apk/debug/
+```
+
+## 고칠 때
+
+- 화면·기능: `www/index.html`을 고치고 커밋 → Actions가 다시 빌드합니다.
+  `www/index.html`은 Pickle 미니앱 `mini-apps/travel-pool/index.html`에서 복사한 파일입니다.
+- 버전 올리기: `android/app/build.gradle`의 `versionCode`를 1 올리고 `versionName`을 바꿉니다.
+  (Play는 같은 versionCode를 두 번 받지 않습니다.)
+- 아이콘·스플래시 다시 그리기: `python3 tools/make_assets.py` (Pillow 필요)
+
+## 라이선스
+
+개인 프로젝트입니다. 무단 배포하지 않습니다.

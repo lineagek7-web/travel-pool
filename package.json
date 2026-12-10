@@ -1,0 +1,20 @@
+{
+  "name": "travel-pool-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "여행 공금 지갑 — Android app (Capacitor wrapper)",
+  "author": "lineagek7-web",
+  "license": "UNLICENSED",
+  "scripts": {
+    "sync": "cap sync android",
+    "open:android": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.3",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/core": "8.6.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.3"
+  }
+}

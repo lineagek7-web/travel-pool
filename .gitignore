@@ -1,0 +1,27 @@
+# ---- Node / Capacitor -------------------------------------------------------
+node_modules/
+npm-debug.log*
+
+# ---- Android build output ---------------------------------------------------
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/capacitor-cordova-android-plugins/
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/app/src/main/res/xml/config.xml
+
+# ---- Signing material — NEVER commit these ----------------------------------
+.keys/
+# This repository is public. The upload keystore lives in GitHub Actions
+# secrets (ANDROID_KEYSTORE_BASE64), not in git.
+*.jks
+*.keystore
+*.p12
+*.pem
+
+# ---- Misc -------------------------------------------------------------------
+.DS_Store
+Thumbs.db
