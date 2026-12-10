@@ -938,6 +938,61 @@
   }
   .copy-box:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
 
+  /* ---------- 사용법 안내 (첫 실행 · ? 버튼) ---------- */
+  .guide-btn{
+    width:32px;height:32px;flex:0 0 auto;border-radius:50%;cursor:pointer;
+    background:var(--surface);border:1px solid var(--line);color:var(--ink-soft);
+    font:inherit;font-size:14px;font-weight:800;line-height:1;display:grid;place-items:center;
+    box-shadow:var(--shadow-card);transition:transform .14s ease, background .16s ease, color .16s ease;
+  }
+  .guide-btn:active{transform:scale(.94);background:var(--surface-2);color:var(--teal-ink)}
+  @media (max-width:380px){
+    .guide-btn{width:28px;height:28px;font-size:13px}
+  }
+
+  .onboard{
+    position:fixed;inset:0;z-index:70;
+    display:flex;align-items:center;justify-content:center;
+    padding:calc(16px + var(--sa-top)) calc(14px + var(--sa-right)) calc(16px + var(--sa-bottom)) calc(14px + var(--sa-left));
+    background:rgba(6,20,26,.54);
+    -webkit-backdrop-filter:blur(7px) saturate(130%);backdrop-filter:blur(7px) saturate(130%);
+  }
+  .onboard.show .onboard-card{animation:obRise .26s cubic-bezier(.2,.85,.25,1) both}
+  @keyframes obRise{
+    from{opacity:0;transform:translateY(14px) scale(.985)}
+    to{opacity:1;transform:none}
+  }
+  .onboard-card{
+    width:100%;max-width:400px;max-height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);
+    padding:22px 20px 16px;
+    box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 34px 70px -32px rgba(6,20,26,.72);
+  }
+  @media (prefers-color-scheme: dark){
+    .onboard-card{box-shadow:0 1px 0 rgba(255,255,255,.06) inset, 0 34px 70px -30px rgba(0,0,0,.95)}
+  }
+  .ob-mark{
+    width:50px;height:50px;border-radius:17px;display:grid;place-items:center;color:#fff;margin-bottom:14px;
+    background:linear-gradient(145deg,var(--teal) 0%,var(--teal-2) 52%,var(--sky) 100%);
+    box-shadow:0 1px 0 rgba(255,255,255,.35) inset, 0 12px 22px -14px rgba(15,118,110,.75);
+  }
+  .ob-mark svg{width:25px;height:25px}
+  .ob-kicker{margin-bottom:6px}
+  .ob-title{font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.24;margin:0 0 7px}
+  .ob-sub{margin:0 0 17px;font-size:12.5px;line-height:1.6;color:var(--muted)}
+  .ob-steps{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:13px}
+  .ob-step{display:flex;gap:11px;align-items:flex-start}
+  .ob-n{
+    flex:0 0 auto;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;
+    font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:800;
+    color:var(--teal-ink);background:var(--teal-soft);border:1px solid rgba(15,118,110,.16);
+  }
+  .ob-body{min-width:0;padding-top:1px}
+  .ob-body b{display:block;font-size:13.5px;font-weight:750;letter-spacing:-.012em;line-height:1.35}
+  .ob-d{display:block;font-size:11.5px;line-height:1.55;color:var(--muted);margin-top:3px}
+  .ob-foot{margin:11px 0 0;font-size:10.5px;line-height:1.5;color:var(--muted);text-align:center}
+  body.guide-open{overflow:hidden}
+
   /* ---------- wide ---------- */
   @media (min-width: 900px){
     .app{max-width:1060px;margin:0 auto;padding:0 22px 130px}
@@ -991,6 +1046,7 @@
       </div>
     </div>
     <div class="top-actions">
+      <button class="guide-btn" id="btnGuide" type="button" aria-label="사용법 안내" data-tal="guide_help">?</button>
       <div class="lang-toggle" role="group" aria-label="Language">
         <button class="lang-btn on" type="button" data-lang="ko" aria-pressed="true">한</button>
         <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -1030,8 +1086,8 @@
             <span class="label" data-t="ticket_label">현지 공금 지갑 · LOCAL POOL</span>
             <button class="pill cur-pick" id="tripCurPill" type="button" aria-haspopup="dialog">🇻🇳 VND ▾</button>
           </div>
-          <h2 id="tripName">호치민 5박6일</h2>
-          <p class="trip-meta" id="tripMeta">3명 · 총무 영석</p>
+          <h2 id="tripName">우리 여행</h2>
+          <p class="trip-meta" id="tripMeta">0명</p>
           <div class="hero">
             <div class="hero-main">
               <span class="hero-kicker" data-t="hero_kicker">남은 현지 공금</span>
@@ -1077,7 +1133,7 @@
           </div>
           <div class="stub-col">
             <span class="label" data-t="stub_head">정산 인원</span>
-            <b class="num" id="stubHead">3명</b>
+            <b class="num" id="stubHead">0명</b>
             <small id="stubNote">1/N 정산</small>
           </div>
           <div class="barcode" aria-hidden="true"></div>
@@ -1097,19 +1153,19 @@
 
       <div class="col-a">
         <div class="sec-head">
-          <h2><span data-t="sec_crew">일행</span> <span class="count" id="memberCount">3</span></h2>
+          <h2><span data-t="sec_crew">일행</span> <span class="count" id="memberCount">0</span></h2>
           <button class="btn small" id="btnAddMember" type="button" data-t="add_member">+ 멤버</button>
         </div>
         <div class="list card" id="memberList"></div>
 
         <div class="sec-head">
-          <h2><span data-t="sec_funding">환전 기록</span> <span class="count" id="fundCount">1</span></h2>
+          <h2><span data-t="sec_funding">환전 기록</span> <span class="count" id="fundCount">0</span></h2>
           <span class="hint" data-t="funding_hint">모은 돈 → 현지 돈</span>
         </div>
         <div class="list card" id="fundList"></div>
 
         <div class="sec-head">
-          <h2><span data-t="sec_expenses">지출 내역</span> <span class="count" id="expenseCount">4</span></h2>
+          <h2><span data-t="sec_expenses">지출 내역</span> <span class="count" id="expenseCount">0</span></h2>
           <span class="hint" id="expenseHint">현지 돈으로 적어요</span>
         </div>
         <div class="list card" id="expenseList"></div>
@@ -1121,7 +1177,6 @@
           <span class="hint" data-t="settle_hint">여행 끝나고 한 번에</span>
         </div>
         <div class="card settle" id="settleBox"></div>
-        <div class="hint-card" id="demoHint"></div>
       </div>
     </section>
 
@@ -1371,6 +1426,43 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- ================= 첫 사용 안내 (누르면 사라짐) ================= -->
+<div class="onboard" id="onboard" hidden role="dialog" aria-modal="true" aria-labelledby="obTitle">
+  <div class="onboard-card">
+    <span class="ob-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="7.6" width="16.8" height="11.6" rx="3.2"/><path d="M9 7.6V5.6A1.6 1.6 0 0 1 10.6 4h2.8A1.6 1.6 0 0 1 15 5.6v2"/><path d="M8.4 11.4v4.6M15.6 11.4v4.6"/></svg>
+    </span>
+    <span class="label ob-kicker" data-t="ob_kicker">처음 오셨네요</span>
+    <h2 class="ob-title" id="obTitle" data-t="ob_title">여행 공금, 세 단계면 끝나요</h2>
+    <p class="ob-sub" data-t="ob_sub">모은 공금을 한곳에 적고, 쓸 때마다 기록하고, 마지막 날 한 번에 나눠요.</p>
+    <ol class="ob-steps">
+      <li class="ob-step">
+        <span class="ob-n" aria-hidden="true">1</span>
+        <div class="ob-body">
+          <b data-t="ob_s1_t">일행과 공금 세팅</b>
+          <span class="ob-d" data-t="ob_s1_d">오른쪽 위 새 여행에서 인원·현지 통화·모은 공금을 한 번에 정해요.</span>
+        </div>
+      </li>
+      <li class="ob-step">
+        <span class="ob-n" aria-hidden="true">2</span>
+        <div class="ob-body">
+          <b data-t="ob_s2_t">쓸 때마다 톡톡 기록</b>
+          <span class="ob-d" data-t="ob_s2_d">지출 추가로 택시·식사 같은 결제를 적으면 공금 잔액이 바로 줄어요.</span>
+        </div>
+      </li>
+      <li class="ob-step">
+        <span class="ob-n" aria-hidden="true">3</span>
+        <div class="ob-body">
+          <b data-t="ob_s3_t">마지막 날 1원 단위 자동 정산</b>
+          <span class="ob-d" data-t="ob_s3_d">정산 카드가 누가 누구에게 얼마 보낼지 계산해요. 환전·더치페이 탭도 함께 써요.</span>
+        </div>
+      </li>
+    </ol>
+    <button class="btn primary wide" id="btnOnboardGo" type="button" data-t="ob_start">시작하기</button>
+    <p class="ob-foot" data-t="ob_foot">적은 내용은 이 기기 안에만 저장되고, 이 안내는 오른쪽 위 ? 버튼으로 다시 볼 수 있어요.</p>
+  </div>
+</div>
+
 <script>
 (function(){
 'use strict';
@@ -1424,8 +1516,21 @@ var TXT = {
     sec_expenses:'지출 내역',
     sec_settle:'정산',
     settle_hint:'여행 끝나고 한 번에',
-    demo_hint:'<b>지금은 예시 여행이에요.</b> 그대로 만져 봐도 되고, 오른쪽 위 <b>새 여행</b>으로 내 여행을 세팅해도 돼요. 적은 내용은 이 기기 안에만 저장되고 밖으로 나가지 않아요.',
     back_exit_again:'한 번 더 누르면 앱을 닫아요',
+
+    guide_help:'사용법 안내 보기',
+    ob_kicker:'처음 오셨네요',
+    ob_title:'여행 공금, 세 단계면 끝나요',
+    ob_sub:'모은 공금을 한곳에 적고, 쓸 때마다 기록하고, 마지막 날 한 번에 나눠요.',
+    ob_s1_t:'1. 일행과 공금 세팅',
+    ob_s1_d:'오른쪽 위 새 여행에서 인원·현지 통화·모은 공금을 한 번에 정해요.',
+    ob_s2_t:'2. 쓸 때마다 톡톡 기록',
+    ob_s2_d:'지출 추가로 택시·식사 같은 결제를 적으면 공금 잔액이 바로 줄어요.',
+    ob_s3_t:'3. 마지막 날 1원 단위 자동 정산',
+    ob_s3_d:'정산 카드가 누가 누구에게 얼마 보낼지 계산해요. 환전·더치페이 탭도 함께 써요.',
+    ob_start:'시작하기',
+    ob_ok:'확인',
+    ob_foot:'적은 내용은 이 기기 안에만 저장되고, 이 안내는 오른쪽 위 ? 버튼으로 다시 볼 수 있어요.',
 
     meet_spot:'만남 장소',
     time_tbd:'시간 미정',
@@ -1763,8 +1868,21 @@ var TXT = {
     sec_expenses:'Expenses',
     sec_settle:'Settle up',
     settle_hint:'Once, at the end',
-    demo_hint:'<b>This is a sample trip.</b> Poke around as much as you like, or set up your own with <b>New trip</b> at the top right. Everything you enter stays on this device.',
     back_exit_again:'Press back again to close',
+
+    guide_help:'Show the quick guide',
+    ob_kicker:'First time here',
+    ob_title:'Trip cash in three steps',
+    ob_sub:'Pool the cash you chip in, log what you spend, and split it all once at the end.',
+    ob_s1_t:'1. Set up crew & pool',
+    ob_s1_d:'New trip at the top right sets the people, the local currency and the cash you pooled.',
+    ob_s2_t:'2. Log every spend as you go',
+    ob_s2_d:'Use + Expense for taxis and meals — the pool balance drops right away.',
+    ob_s3_t:'3. Settle to the last cent',
+    ob_s3_d:'The Settle card works out who sends what to whom. The FX and Split tabs help too.',
+    ob_start:'Start',
+    ob_ok:'Got it',
+    ob_foot:'Everything stays on this device. Tap ? at the top right to see this again.',
 
     meet_spot:'Meetup spot',
     time_tbd:'Time TBD',
@@ -2213,60 +2331,6 @@ var AIRPORTS_EN = [
 function airports(){
   return isEN() ? AIRPORTS_EN : AIRPORTS;
 }
-var DEMO = {
-  trip:{name:'호치민 5박6일', currency:'VND', note:'12/23–12/29 · 인천–호치민', demo:true},
-  fx:{VND:26500},
-  members:[
-    {id:'m1', name:'영석', treasurer:true},
-    {id:'m2', name:'지훈'},
-    {id:'m3', name:'수아'}
-  ],
-  funding:[
-    {
-      id:'f1', date:'2026-12-23',
-      given:{currency:'USD', total:900, parts:[
-        {memberId:'m1', amount:300},
-        {memberId:'m2', amount:300},
-        {memberId:'m3', amount:300}
-      ]},
-      receivedLocal:23850000, perUSD:26500
-    }
-  ],
-  expenses:[
-    {id:'e1', title:'공항 택시', amount:180000, cat:'move', payer:'pool', participants:['m1','m2','m3']},
-    {id:'e2', title:'쌀국수 점심', amount:450000, cat:'food', payer:'pool', participants:['m1','m2','m3']},
-    {id:'e3', title:'마사지', amount:700000, cat:'tour', payer:'m2', participants:['m1','m2']},
-    {id:'e4', title:'카페 · 생수', amount:120000, cat:'food', payer:'pool', participants:['m1','m2','m3']}
-  ]
-};
-
-/* 같은 예시 여행의 영어판 — 예시일 때만 언어에 맞춰 고른다 */
-var DEMO_EN = {
-  trip:{name:'Ho Chi Minh · 6 days', currency:'VND', note:'12/23–12/29 · Incheon–Ho Chi Minh', demo:true},
-  fx:{VND:26500},
-  members:[
-    {id:'m1', name:'Yeongseok', treasurer:true},
-    {id:'m2', name:'Jihoon'},
-    {id:'m3', name:'Sua'}
-  ],
-  funding:[
-    {
-      id:'f1', date:'2026-12-23',
-      given:{currency:'USD', total:900, parts:[
-        {memberId:'m1', amount:300},
-        {memberId:'m2', amount:300},
-        {memberId:'m3', amount:300}
-      ]},
-      receivedLocal:23850000, perUSD:26500
-    }
-  ],
-  expenses:[
-    {id:'e1', title:'Airport taxi', amount:180000, cat:'move', payer:'pool', participants:['m1','m2','m3']},
-    {id:'e2', title:'Pho lunch', amount:450000, cat:'food', payer:'pool', participants:['m1','m2','m3']},
-    {id:'e3', title:'Massage', amount:700000, cat:'tour', payer:'m2', participants:['m1','m2']},
-    {id:'e4', title:'Cafe · water', amount:120000, cat:'food', payer:'pool', participants:['m1','m2','m3']}
-  ]
-};
 
 function num(v){
   if (typeof v === 'number') return isFinite(v) ? v : 0;
@@ -2679,7 +2743,7 @@ function homeSummary(homeObj){
 if (typeof globalThis !== 'undefined') {
   globalThis.__TXT = TXT;
   globalThis.__TP = {
-    CUR:CUR, BASE_RATE:BASE_RATE, DEMO:DEMO, FX_ORDER:FX_ORDER,
+    CUR:CUR, BASE_RATE:BASE_RATE, FX_ORDER:FX_ORDER,
     num:num, r2:r2, group:group, fxText:fxText,
     perUSDOf:perUSDOf, ratesFor:ratesFor, rateOf:rateOf, perUSDFrom:perUSDFrom,
     krwToFx:krwToFx, fxToKrw:fxToKrw, homeToLocal:homeToLocal,
@@ -2768,17 +2832,17 @@ function boot(){
     try { localStorage.setItem(key, JSON.stringify(val)); } catch (err) {}
   }
 
-  function clone(v){ return JSON.parse(JSON.stringify(v)); }
 
   var state = {trip:null, members:null, expenses:null, funding:null, fx:null, meeting:null};
 
-  function useDemo(){
-    var d = clone(isEN() ? DEMO_EN : DEMO);
-    state.trip = d.trip;
-    state.members = d.members;
-    state.funding = d.funding;
-    state.expenses = d.expenses;
-    state.fx = d.fx;
+  /* 스토어 배포용 첫 상태 — 예시 여행 없이 완전히 빈 상태로 시작한다.
+     여행 이름·일행·공금·지출·환전 기록이 모두 비어 있고, 사용법 안내가 그 위에 뜬다. */
+  function useBlank(){
+    state.trip = {name:'', currency:'VND', note:'', demo:false};
+    state.members = [];
+    state.expenses = [];
+    state.funding = [];
+    state.fx = {};
   }
 
   /* v1(tp_*) 값이 있으면 v2로 한 번만 옮겨 적고, v1은 지우지 않는다 */
@@ -2826,13 +2890,17 @@ function boot(){
     } else {
       var t1 = read(V1.trip);
       if (t1 && typeof t1 === 'object') migrateFromV1(t1);
-      else useDemo();
+      else {
+        useBlank();
+        /* 빈 여행도 남겨 둔다 — 다음에 멤버·지출만 더해도 여행이 이어진다 */
+        write(KEYS.trip, state.trip);
+      }
     }
     state.meeting = read(KEYS.meeting);
 
-    if (!state.trip || typeof state.trip !== 'object') state.trip = clone(DEMO.trip);
+    if (!state.trip || typeof state.trip !== 'object') state.trip = {name:'', currency:'VND', note:'', demo:false};
     if (!state.trip.currency || !CUR[state.trip.currency]) state.trip.currency = 'VND';
-    if (!Array.isArray(state.members)) state.members = clone(DEMO.members);
+    if (!Array.isArray(state.members)) state.members = [];
     if (!Array.isArray(state.expenses)) state.expenses = [];
     if (!Array.isArray(state.funding)) state.funding = [];
     if (!state.fx || typeof state.fx !== 'object') state.fx = {};
@@ -3004,10 +3072,6 @@ function boot(){
 
     var tripName = state.trip.name || t('our_trip');
     var tripNote = state.trip.note || '';
-    if (state.trip.demo && isEN()) {
-      tripName = 'Ho Chi Minh · 6 days';
-      tripNote = '12/23–12/29 · Incheon–Ho Chi Minh';
-    }
 
     $('tripName').textContent = tripName;
     $('tripCurPill').textContent = CUR[code].flag + ' ' + code + ' ▾';
@@ -5254,11 +5318,6 @@ function boot(){
     try { localStorage.setItem(LANG_KEY, next); } catch (err) {}
     closeSheet();
     if (!airports().some(function(a){ return a.id === meetAirport; })) meetAirport = airports()[0].id;
-    if (state.trip && state.trip.demo) {
-      var keptMeeting = state.meeting;
-      useDemo();
-      state.meeting = keptMeeting;
-    }
     applyStatic();
     renderAll();
     renderAirportChips();
@@ -5279,8 +5338,6 @@ function boot(){
     renderStrip();
     renderFx();
     renderDutch();
-    $('demoHint').innerHTML = t('demo_hint');
-    $('demoHint').hidden = !state.trip.demo;
     $('fxHintCard').innerHTML = t('fx_hint_html', {date:RATE_DATE});
   }
 
@@ -5300,6 +5357,48 @@ function boot(){
   if (state.meeting && state.meeting.date) $('meetDate').value = state.meeting.date;
   if (state.meeting && state.meeting.time) $('meetTime').value = state.meeting.time;
 
+  /* ---------- 첫 사용 안내 ----------
+     처음 설치해 열었을 때(안내를 아직 안 닫았고 기록도 없을 때) 한 번 보여 주고,
+     '시작하기'를 누르면 즉시 닫혀서 다시 뜨지 않는다. 오른쪽 위 ? 버튼으로는 언제든 다시 본다. */
+  var OB_KEY = 'seen_onboarding';
+  var obEl = $('onboard');
+  var obBtn = $('btnOnboardGo');
+  var obOpen = false;
+
+  function obSeen(){
+    try { return localStorage.getItem(OB_KEY) === '1'; } catch (err) { return false; }
+  }
+  function obMarkSeen(){
+    try { localStorage.setItem(OB_KEY, '1'); } catch (err) {}
+  }
+  function hasRecords(){
+    return !!(state.members.length || state.expenses.length || state.funding.length);
+  }
+  function showGuide(fromHelp){
+    if (!obEl) return;
+    obBtn.textContent = fromHelp ? t('ob_ok') : t('ob_start');
+    obEl.hidden = false;
+    obEl.classList.add('show');
+    document.body.classList.add('guide-open');
+    obOpen = true;
+    try { obBtn.focus(); } catch (err) {}
+  }
+  function hideGuide(){
+    if (!obEl) return;
+    obEl.classList.remove('show');
+    obEl.hidden = true;
+    document.body.classList.remove('guide-open');
+    obOpen = false;
+    obMarkSeen();
+  }
+  if (obBtn) obBtn.addEventListener('click', hideGuide);
+  var guideBtn = $('btnGuide');
+  if (guideBtn) guideBtn.addEventListener('click', function(){ showGuide(true); });
+  document.addEventListener('keydown', function(ev){
+    if (obOpen && (ev.key === 'Escape' || ev.key === 'Esc')) hideGuide();
+  });
+  if (!obSeen() && !hasRecords()) showGuide(false);
+
   /* ---------- 안드로이드 뒤로가기 ----------
      네이티브 쪽(MainActivity)이 뒤로가기를 누르면 이 함수를 부른다.
      true를 돌려주면 앱이 그 동작을 처리한 것(창 닫기 · 공금 탭으로),
@@ -5307,6 +5406,7 @@ function boot(){
   var lastBackAt = 0;
   window.__tpBack = function(){
     try {
+      if (obOpen) { hideGuide(); return true; }
       if (!sheetEl.hidden) { closeSheet(); return true; }
       var activeTab = document.querySelector('.tab.on');
       var name = activeTab ? activeTab.dataset.tab : 'pool';

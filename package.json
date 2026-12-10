@@ -7,13 +7,15 @@
   "license": "UNLICENSED",
   "scripts": {
     "sync": "cap sync android",
-    "open:android": "cap open android"
+    "open:android": "cap open android",
+    "test": "node tools/smoke-test.mjs"
   },
   "dependencies": {
     "@capacitor/android": "8.6.3",
     "@capacitor/core": "8.6.3"
   },
   "devDependencies": {
-    "@capacitor/cli": "8.6.3"
+    "@capacitor/cli": "8.6.3",
+    "jsdom": "^31.1.0"
   }
 }

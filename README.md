@@ -22,6 +22,7 @@ android/                       Capacitor가 만든 안드로이드 프로젝트 
   app/src/main/res/            아이콘·스플래시
 docs/privacy.html              개인정보처리방침 (한/영) — Play 스토어 등록에 필요
 docs/play-console-guide.md     Play Console 등록 · 비공개 테스트 안내
+tools/smoke-test.mjs           첫 실행 빈 상태·사용법 안내·주요 기능 스모크 테스트 (jsdom)
 tools/make_assets.py           아이콘·스플래시 그림 생성 스크립트
 tools/make_feature_graphic.py  Play 스토어 특징 그래픽(1024×500) 생성 스크립트
 .github/workflows/android-build.yml   GitHub Actions 빌드
@@ -63,6 +64,24 @@ base64로 바꾸는 방법(macOS/Linux): `base64 -w0 upload-keystore.p12` (macOS
 npm install
 npx cap sync android
 cd android && ./gradlew assembleDebug     # android/app/build/outputs/apk/debug/
+```
+
+## 처음 실행 화면 (스토어 배포용)
+
+- 첫 설치에서는 **아무 기록도 없는 빈 상태**로 시작합니다(예시 여행·샘플 멤버·샘플 지출 없음).
+  저장 키(`tp_v2_*`)에 여행이 없으면 빈 여행을 하나 만들어 두고, 그 위에 사용법 안내를 띄웁니다.
+- **사용법 안내**는 세 단계(① 일행·공금 세팅 → ② 지출 기록 → ③ 1원 단위 정산 + 환전·더치페이)를
+  한/EN으로 보여 주고, `시작하기`를 누르면 즉시 사라집니다. 닫았다는 표시는 `localStorage`의
+  `seen_onboarding`에 남아 다시 뜨지 않습니다. 오른쪽 위 **?** 버튼으로는 언제든 다시 볼 수 있습니다.
+- 이미 기록이 있는 기기(예전 설치)에서는 안내를 띄우지 않습니다.
+- `만남` 탭의 인천·김포공항 터미널 안내는 공용 참고 정보라 그대로 둡니다.
+- 바꾸실 때는 `www/index.html`에서 ① `useBlank()` ② `seen_onboarding` 처리 ③ `#onboard` 마크업을 보세요.
+
+## 테스트
+
+```bash
+npm install          # jsdom 포함
+npm test             # 첫 실행 빈 상태 · 안내 닫기/다시 보기 · 새 여행 · 지출 · 정산 · 환전 · 더치페이 · 한/EN
 ```
 
 ## 고칠 때
