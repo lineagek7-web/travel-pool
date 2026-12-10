@@ -46,7 +46,7 @@ def gradient_square(size):
     return small.resize((size, size), Image.BICUBIC).convert("RGBA")
 
 
-def draw_glyph(img, box, color_shift=0):
+def draw_glyph(img, box, shadow=True, color_shift=0):
     """Wallet glyph inside `box` = (left, top, size) of a square area."""
     l, t, s = box
 
@@ -59,12 +59,13 @@ def draw_glyph(img, box, color_shift=0):
     d = ImageDraw.Draw(img)
 
     # soft shadow under the wallet so it lifts off the gradient
-    sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    ds = ImageDraw.Draw(sh)
-    ds.rounded_rectangle([P(0.155, 0.375), P(0.845, 0.875)], radius=0.135 * s, fill=(4, 40, 44, 90))
-    from PIL import ImageFilter
-    sh = sh.filter(ImageFilter.GaussianBlur(max(1, int(0.035 * s))))
-    img.alpha_composite(sh)
+    if shadow:
+      sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
+      ds = ImageDraw.Draw(sh)
+      ds.rounded_rectangle([P(0.155, 0.375), P(0.845, 0.875)], radius=0.135 * s, fill=(4, 40, 44, 90))
+      from PIL import ImageFilter
+      sh = sh.filter(ImageFilter.GaussianBlur(max(1, int(0.035 * s))))
+      img.alpha_composite(sh)
 
     # card peeking out of the wallet (behind the body)
     card = Image.new("RGBA", img.size, (0, 0, 0, 0))
@@ -89,7 +90,7 @@ def draw_glyph(img, box, color_shift=0):
     R(0.735, 0.552, 0.795, 0.612, 0.030, (220, 242, 239, 255))
 
 
-def icon(size, rounded=True, circle=False, inset=0.0, background=True, glyph_scale=1.0):
+def icon(size, rounded=True, circle=False, inset=0.0, background=True, glyph_scale=1.0, shadow=True):
     canvas = size * SUPERSAMPLE
     if background:
         base = gradient_square(canvas)
@@ -99,7 +100,7 @@ def icon(size, rounded=True, circle=False, inset=0.0, background=True, glyph_sca
     glyph_layer = Image.new("RGBA", (canvas, canvas), (0, 0, 0, 0))
     gs = canvas * glyph_scale * (1 - inset * 2)
     off = (canvas - gs) / 2
-    draw_glyph(glyph_layer, (off, off, gs))
+    draw_glyph(glyph_layer, (off, off, gs), shadow=shadow)
     base.alpha_composite(glyph_layer)
 
     if background and (rounded or circle):
@@ -126,9 +127,10 @@ for name, (legacy, fg) in DENSITIES.items():
     d = os.path.join(RES, "mipmap-" + name)
     os.makedirs(d, exist_ok=True)
     icon(legacy, rounded=True).save(os.path.join(d, "ic_launcher.png"))
-    icon(legacy, circle=True).save(os.path.join(d, "ic_launcher_round.png"))
+    # circular launchers crop to a circle: pull the wallet in so nothing is cut
+    icon(legacy, circle=True, glyph_scale=0.80).save(os.path.join(d, "ic_launcher_round.png"))
     # Adaptive foreground: transparent, glyph kept inside the 66dp safe circle
-    icon(fg, background=False, glyph_scale=0.64).save(
+    icon(fg, background=False, glyph_scale=0.66, shadow=False).save(
         os.path.join(d, "ic_launcher_foreground.png")
     )
 
