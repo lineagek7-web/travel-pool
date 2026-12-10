@@ -23,6 +23,7 @@ android/                       Capacitor가 만든 안드로이드 프로젝트 
 docs/privacy.html              개인정보처리방침 (한/영) — Play 스토어 등록에 필요
 docs/play-console-guide.md     Play Console 등록 · 비공개 테스트 안내
 tools/make_assets.py           아이콘·스플래시 그림 생성 스크립트
+tools/make_feature_graphic.py  Play 스토어 특징 그래픽(1024×500) 생성 스크립트
 .github/workflows/android-build.yml   GitHub Actions 빌드
 ```
 
@@ -71,6 +72,11 @@ cd android && ./gradlew assembleDebug     # android/app/build/outputs/apk/debug/
 - 버전 올리기: `android/app/build.gradle`의 `versionCode`를 1 올리고 `versionName`을 바꿉니다.
   (Play는 같은 versionCode를 두 번 받지 않습니다.)
 - 아이콘·스플래시 다시 그리기: `python3 tools/make_assets.py` (Pillow 필요)
+
+## 스토어 등록용 파일
+
+Play Console에 올리는 그래픽·설명 초안은 `docs/play-console-guide.md`에 정리되어 있습니다.
+아이콘(512)·특징 그래픽(1024×500)은 `tools/` 스크립트로 다시 만들 수 있습니다.
 
 ## 라이선스
 
