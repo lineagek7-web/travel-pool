@@ -1,3 +1,6 @@
+# GitHub Actions 워크플로 원본입니다. 저장소의 Actions가 돌게 하려면 이 파일을
+# .github/workflows/android-build.yml 로 옮겨 주세요.
+# (Pickle의 GitHub 앱에 Workflows 권한이 없어 .github/workflows/ 아래로는 직접 푸시하지 못합니다.)
 name: Android build
 
 on:
