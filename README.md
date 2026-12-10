@@ -75,8 +75,15 @@ cd android && ./gradlew assembleDebug     # android/app/build/outputs/apk/debug/
 
 ## 스토어 등록용 파일
 
-Play Console에 올리는 그래픽·설명 초안은 `docs/play-console-guide.md`에 정리되어 있습니다.
-아이콘(512)·특징 그래픽(1024×500)은 `tools/` 스크립트로 다시 만들 수 있습니다.
+- `store/icon-512.png` — Play 앱 아이콘 (512×512)
+- `store/feature-1024x500.png` — 특징 그래픽 (1024×500)
+- 등록 순서와 설명 문구 초안: `docs/play-console-guide.md`
+- 그래픽은 `tools/make_assets.py`, `tools/make_feature_graphic.py`로 다시 만들 수 있습니다.
+
+## 빌드 워크플로가 아직 없는 이유
+
+`ci/android-build.yml`에 워크플로 파일이 있습니다. Pickle의 GitHub 앱에 Workflows 권한이 없어
+`.github/workflows/` 아래로 직접 푸시하지 못했기 때문입니다. 옮기는 방법은 `ci/README.md`를 보세요.
 
 ## 라이선스
 
