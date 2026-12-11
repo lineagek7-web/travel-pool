@@ -299,6 +299,8 @@ has($(d2, '#memberList').textContent, '영석', '직접 지은 멤버 이름 유
 has($(d2, '#memberList').textContent, 'Friend 2', '자동 멤버 이름은 영어로(Friend 2)');
 notHas($(d2, '#memberList').textContent, '친구 2', '자동 멤버 이름이 한글로 남지 않는다');
 eq($(d2, '#archLabel').textContent, 'Saved', '보관함 버튼도 영어');
+has($(d2, '#pinnedCard').textContent, 'Incheon T1', '한국어로 고정한 만남 장소의 공항 이름이 영어로 바뀐다');
+notHas($(d2, '#pinnedCard').textContent, '인천', '공항 이름에 한국어가 남지 않는다');
 $(d2, '#btnGuide').click();
 has($(d2, '#onboard').textContent, 'Trip cash in three steps', '영어 안내 문구');
 $(d2, '#btnOnboardGo').click();
@@ -534,13 +536,6 @@ eq($(d6, '#tripName').textContent, 'Gangneung 2 nights', '국내 여행 이름 �
   const left = hangul(shownText(d6));
   ok(left.length === 0, 'EN 모드 국내 여행 ' + tab + ' 탭에 한국어가 없다' + (left.length ? ' — ' + left.join(' / ') : ''));
 });
-/* 만남 탭 — 한국어로 고정해 둔 장소도 영어 이름으로 보여 준다 */
-$(d6, '#btnArchive').click();
-d6.querySelector('#sheetBody .list.card .row') && d6.querySelector('#sheetBody .list.card .row').click();
-$(d6, '.tab[data-tab="meet"]').click();
-const pinned6 = $(d6, '#pinnedCard').textContent + $(d6, '#strip').textContent;
-ok(hangul(pinned6).length === 0 || pinned6.indexOf('지금') !== -1,
-  '다른 언어로 고정한 만남 장소도 제 언어로 보여 준다 — ' + hangul(pinned6).join(' / '));
 eq(t6.errors.length, 0, 'EN 모드 JS 오류 없음');
 
 /* ------------------------------------------------------------------ */
