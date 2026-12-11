@@ -1,6 +1,6 @@
 {
   "name": "travel-pool-android",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "여행 공금 지갑 — Android app (Capacitor wrapper)",
   "author": "lineagek7-web",
