@@ -366,6 +366,7 @@ eq($(d4, '#heroKicker').textContent, '남은 공금', '남은 현지 공금 → 
 eq($(d4, '#fundSecLabel').textContent, '회비 기록', '환전 기록 → 회비 기록');
 eq($(d4, '#addFundingLabel').textContent, '회비 추가', '회비·환전 추가 → 회비 추가');
 eq($(d4, '#archLabel').textContent, '보관함 1', '새 여행 전 여행이 보관함에 자동 저장');
+has($(d4, '#toast').textContent, '보관함에 저장했어요', '자동 저장됨을 토스트로 알려 준다');
 
 /* 국내 여행 환전 탭은 안내만 */
 $(d4, '.tab[data-tab="fx"]').click();

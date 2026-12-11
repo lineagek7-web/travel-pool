@@ -1782,6 +1782,7 @@ var TXT = {
     start_trip:'이 여행으로 시작',
     new_trip_hint:'지금 여행은 보관함에 자동으로 저장되고, 새 여행은 이름 없이 깨끗한 상태에서 시작해요.',
     trip_started:'새 여행을 시작했어요',
+    trip_started_saved:'새 여행을 시작했어요 · 지난 여행은 보관함에 저장했어요',
     rate_idle_collected:'모은 돈과 받은 현지 돈을 넣으면 환율이 나와요',
     same_cur_trip:'같은 통화예요 — 그대로 공금이 돼요',
     me_name:'나',
@@ -2178,6 +2179,7 @@ var TXT = {
     start_trip:'Start this trip',
     new_trip_hint:'The trip you are on is saved automatically, and the new one starts clean with no names carried over.',
     trip_started:'New trip started',
+    trip_started_saved:'New trip started · the last one is in Saved',
     rate_idle_collected:'Enter what you collected and the local cash to see the rate',
     same_cur_trip:'Same currency — it goes straight into the pool',
     me_name:'Me',
@@ -5231,7 +5233,7 @@ function boot(){
         if (!dom && recv > 0 && !same && !(total > 0)) { toast(t('collected_needed')); perIn.focus(); return; }
 
         /* 지금까지 하던 여행은 버리지 않고 보관함에 남긴다 */
-        archiveCurrent();
+        var archived = archiveCurrent();
 
         var nmIn = nameIn.value.trim();
         state.trip = {
@@ -5290,7 +5292,7 @@ function boot(){
         renderSpots();
         closeSheet();
         showTab('pool');
-        toast(t('trip_started'));
+        toast(archived ? t('trip_started_saved') : t('trip_started'));
       });
       body.appendChild(go);
       body.appendChild(h('div', {class:'hint-card', text:t('new_trip_hint')}));
